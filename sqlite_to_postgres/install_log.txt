@@ -1,0 +1,236 @@
+ERROR: Exception:
+Traceback (most recent call last):
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\cli\base_command.py", line 173, in _main
+    status = self.run(options, args)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\cli\req_command.py", line 203, in wrapper
+    return func(self, options, args)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\commands\install.py", line 315, in run
+    requirement_set = resolver.resolve(
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 94, in resolve
+    result = self._result = resolver.resolve(
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\resolvelib\resolvers.py", line 472, in resolve
+    state = resolution.resolve(requirements, max_rounds=max_rounds)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\resolvelib\resolvers.py", line 341, in resolve
+    self._add_to_criteria(self.state.criteria, r, parent=None)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\resolvelib\resolvers.py", line 172, in _add_to_criteria
+    if not criterion.candidates:
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\resolvelib\structs.py", line 151, in __bool__
+    return bool(self._sequence)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 140, in __bool__
+    return any(self)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 128, in <genexpr>
+    return (c for c in iterator if id(c) not in self._incompatible_ids)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 29, in _iter_built
+    for version, func in infos:
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 272, in iter_index_candidate_infos
+    result = self._finder.find_best_candidate(
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\package_finder.py", line 851, in find_best_candidate
+    candidates = self.find_all_candidates(project_name)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\package_finder.py", line 798, in find_all_candidates
+    page_candidates = list(page_candidates_it)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\sources.py", line 134, in page_candidates
+    yield from self._candidates_from_page(self._link)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\package_finder.py", line 758, in process_project_url
+    html_page = self._link_collector.fetch_page(project_url)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\collector.py", line 490, in fetch_page
+    return _get_html_page(location, session=self.session)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\collector.py", line 400, in _get_html_page
+    resp = _get_html_response(url, session=session)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\index\collector.py", line 115, in _get_html_response
+    resp = session.get(
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\requests\sessions.py", line 555, in get
+    return self.request('GET', url, **kwargs)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_internal\network\session.py", line 454, in request
+    return super().request(method, url, *args, **kwargs)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\requests\sessions.py", line 542, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\requests\sessions.py", line 655, in send
+    r = adapter.send(request, **kwargs)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\cachecontrol\adapter.py", line 53, in send
+    resp = super(CacheControlAdapter, self).send(request, **kw)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\requests\adapters.py", line 439, in send
+    resp = conn.urlopen(
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 696, in urlopen
+    self._prepare_proxy(conn)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 964, in _prepare_proxy
+    conn.connect()
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\urllib3\connection.py", line 359, in connect
+    conn = self._connect_tls_proxy(hostname, conn)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\urllib3\connection.py", line 500, in _connect_tls_proxy
+    return ssl_wrap_socket(
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\urllib3\util\ssl_.py", line 453, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\pip\_vendor\urllib3\util\ssl_.py", line 495, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock)
+  File "C:\Users\asrv0\AppData\Local\Programs\Python\Python39\lib\ssl.py", line 500, in wrap_socket
+    return self.sslsocket_class._create(
+  File "C:\Users\asrv0\AppData\Local\Programs\Python\Python39\lib\ssl.py", line 997, in _create
+    raise ValueError("check_hostname requires server_hostname")
+ValueError: check_hostname requires server_hostname
+2026-12-20 00:44:41,356 | CRITICAL | migrator | Миграция прервана непредвиденной ошибкой.
+2026-12-20 00:46:24,820 | CRITICAL | migrator | Миграция прервана непредвиденной ошибкой.
+2026-12-20 00:49:32,267 | INFO | migrator | Прочитано SQLite: genre=26 person=4166 film_work=999 genre_film_work=2231 person_film_work=5783
+2026-12-20 00:49:32,272 | CRITICAL | migrator | Миграция прервана непредвиденной ошибкой.
+2026-12-20 00:52:13,653 | INFO | migrator | Прочитано SQLite: genre=26 person=4166 film_work=999 genre_film_work=2231 person_film_work=5783
+2026-12-20 00:52:13,691 | INFO | migrator | content.genre: пакет 0–26 -> вставлено 26
+2026-12-20 00:52:13,693 | INFO | migrator | content.genre: итого записей = 26
+2026-12-20 00:52:13,696 | ERROR | migrator | Ошибка записи пакета в person
+Traceback (most recent call last):
+  File "D:\Dev\sqlite_to_postgres\load_data.py", line 186, in _insert
+    cur = self.conn.execute(sql, params)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\psycopg\connection.py", line 891, in execute
+    raise ex.with_traceback(None)
+psycopg.OperationalError: the connection is closed
+2026-12-20 00:52:13,699 | CRITICAL | migrator | Миграция прервана непредвиденной ошибкой.
+2026-12-20 00:56:52,358 | INFO | migrator | Прочитано SQLite: genre=26 person=4166 film_work=999 genre_film_work=2231 person_film_work=5783
+2026-12-20 00:56:52,369 | INFO | migrator | content.genre: пакет 0–26 -> вставлено 0
+2026-12-20 00:56:52,369 | INFO | migrator | content.genre: итого = 0
+2026-12-20 00:56:52,416 | INFO | migrator | content.person: пакет 0–500 -> вставлено 500
+2026-12-20 00:56:52,449 | INFO | migrator | content.person: пакет 500–1000 -> вставлено 500
+2026-12-20 00:56:52,485 | INFO | migrator | content.person: пакет 1000–1500 -> вставлено 500
+2026-12-20 00:56:52,514 | INFO | migrator | content.person: пакет 1500–2000 -> вставлено 500
+2026-12-20 00:56:52,546 | INFO | migrator | content.person: пакет 2000–2500 -> вставлено 500
+2026-12-20 00:56:52,586 | INFO | migrator | content.person: пакет 2500–3000 -> вставлено 500
+2026-12-20 00:56:52,611 | INFO | migrator | content.person: пакет 3000–3500 -> вставлено 500
+2026-12-20 00:56:52,637 | INFO | migrator | content.person: пакет 3500–4000 -> вставлено 500
+2026-12-20 00:56:52,648 | INFO | migrator | content.person: пакет 4000–4166 -> вставлено 166
+2026-12-20 00:56:52,649 | INFO | migrator | content.person: итого = 4166
+2026-12-20 00:56:53,017 | INFO | migrator | content.film_work: пакет 0–500 -> вставлено 500
+2026-12-20 00:56:53,264 | INFO | migrator | content.film_work: пакет 500–999 -> вставлено 499
+2026-12-20 00:56:53,265 | INFO | migrator | content.film_work: итого = 999
+2026-12-20 00:56:53,313 | INFO | migrator | content.genre_film_work: пакет 0–500 -> вставлено 500
+2026-12-20 00:56:53,345 | INFO | migrator | content.genre_film_work: пакет 500–1000 -> вставлено 500
+2026-12-20 00:56:53,471 | INFO | migrator | content.genre_film_work: пакет 1000–1500 -> вставлено 500
+2026-12-20 00:56:53,594 | INFO | migrator | content.genre_film_work: пакет 1500–2000 -> вставлено 500
+2026-12-20 00:56:53,606 | INFO | migrator | content.genre_film_work: пакет 2000–2231 -> вставлено 231
+2026-12-20 00:56:53,607 | INFO | migrator | content.genre_film_work: итого = 2231
+2026-12-20 00:56:53,657 | INFO | migrator | content.person_film_work: пакет 0–500 -> вставлено 496
+2026-12-20 00:56:53,695 | INFO | migrator | content.person_film_work: пакет 500–1000 -> вставлено 489
+2026-12-20 00:56:53,739 | INFO | migrator | content.person_film_work: пакет 1000–1500 -> вставлено 488
+2026-12-20 00:56:53,783 | INFO | migrator | content.person_film_work: пакет 1500–2000 -> вставлено 484
+2026-12-20 00:56:53,820 | INFO | migrator | content.person_film_work: пакет 2000–2500 -> вставлено 476
+2026-12-20 00:56:53,866 | INFO | migrator | content.person_film_work: пакет 2500–3000 -> вставлено 457
+2026-12-20 00:56:53,895 | INFO | migrator | content.person_film_work: пакет 3000–3500 -> вставлено 447
+2026-12-20 00:56:53,950 | INFO | migrator | content.person_film_work: пакет 3500–4000 -> вставлено 429
+2026-12-20 00:56:53,981 | INFO | migrator | content.person_film_work: пакет 4000–4500 -> вставлено 446
+2026-12-20 00:56:54,004 | INFO | migrator | content.person_film_work: пакет 4500–5000 -> вставлено 439
+2026-12-20 00:56:54,037 | INFO | migrator | content.person_film_work: пакет 5000–5500 -> вставлено 426
+2026-12-20 00:56:54,058 | INFO | migrator | content.person_film_work: пакет 5500–5783 -> вставлено 249
+2026-12-20 00:56:54,059 | INFO | migrator | content.person_film_work: итого = 5326
+2026-12-20 00:56:54,073 | INFO | migrator | Все данные закоммичены в PostgreSQL.
+2026-12-20 00:56:54,079 | INFO | migrator | Миграция завершена успешно.
+2026-12-20 01:03:05,836 | INFO | migrator | Прочитано SQLite: genre=26 person=4166 film_work=999 genre_film_work=2231 person_film_work=5783
+2026-12-20 01:03:05,856 | INFO | migrator | content.genre: пакет 0–26 -> вставлено 26
+2026-12-20 01:03:05,857 | INFO | migrator | content.genre: итого = 26
+2026-12-20 01:03:05,894 | INFO | migrator | content.person: пакет 0–500 -> вставлено 500
+2026-12-20 01:03:05,916 | INFO | migrator | content.person: пакет 500–1000 -> вставлено 500
+2026-12-20 01:03:05,939 | INFO | migrator | content.person: пакет 1000–1500 -> вставлено 500
+2026-12-20 01:03:05,961 | INFO | migrator | content.person: пакет 1500–2000 -> вставлено 500
+2026-12-20 01:03:05,982 | INFO | migrator | content.person: пакет 2000–2500 -> вставлено 500
+2026-12-20 01:03:06,008 | INFO | migrator | content.person: пакет 2500–3000 -> вставлено 500
+2026-12-20 01:03:06,029 | INFO | migrator | content.person: пакет 3000–3500 -> вставлено 500
+2026-12-20 01:03:06,055 | INFO | migrator | content.person: пакет 3500–4000 -> вставлено 500
+2026-12-20 01:03:06,067 | INFO | migrator | content.person: пакет 4000–4166 -> вставлено 166
+2026-12-20 01:03:06,068 | INFO | migrator | content.person: итого = 4166
+2026-12-20 01:03:06,197 | INFO | migrator | content.film_work: пакет 0–500 -> вставлено 500
+2026-12-20 01:03:06,321 | INFO | migrator | content.film_work: пакет 500–999 -> вставлено 499
+2026-12-20 01:03:06,321 | INFO | migrator | content.film_work: итого = 999
+2026-12-20 01:03:06,357 | INFO | migrator | content.genre_film_work: пакет 0–500 -> вставлено 500
+2026-12-20 01:03:06,396 | INFO | migrator | content.genre_film_work: пакет 500–1000 -> вставлено 500
+2026-12-20 01:03:06,440 | INFO | migrator | content.genre_film_work: пакет 1000–1500 -> вставлено 500
+2026-12-20 01:03:06,478 | INFO | migrator | content.genre_film_work: пакет 1500–2000 -> вставлено 500
+2026-12-20 01:03:06,497 | INFO | migrator | content.genre_film_work: пакет 2000–2231 -> вставлено 231
+2026-12-20 01:03:06,497 | INFO | migrator | content.genre_film_work: итого = 2231
+2026-12-20 01:03:06,575 | ERROR | migrator | Ошибка записи пакета в person_film_work
+Traceback (most recent call last):
+  File "D:\Dev\sqlite_to_postgres\load_data.py", line 188, in _insert
+    cur = self.conn.execute(sql, params)
+  File "D:\Dev\sqlite_to_postgres\venv\lib\site-packages\psycopg\connection.py", line 891, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "film_work_person_idx"
+DETAIL:  Key (film_work_id, person_id)=(d77e45fc-2b84-442f-b652-caf31cb07c80, 46befdf3-165c-46b3-b1ae-2356af4f8392) already exists.
+2026-12-20 01:03:06,577 | CRITICAL | migrator | Миграция прервана непредвиденной ошибкой.
+2026-12-20 01:05:22,532 | INFO | migrator | Прочитано SQLite: genre=26 person=4166 film_work=999 genre_film_work=2231 person_film_work=5783
+2026-12-20 01:05:22,543 | INFO | migrator | content.genre: пакет 0–26 -> вставлено 26
+2026-12-20 01:05:22,544 | INFO | migrator | content.genre: итого = 26
+2026-12-20 01:05:22,549 | INFO | migrator | content.genre: закоммичено
+2026-12-20 01:05:22,575 | INFO | migrator | content.person: пакет 0–500 -> вставлено 500
+2026-12-20 01:05:22,598 | INFO | migrator | content.person: пакет 500–1000 -> вставлено 500
+2026-12-20 01:05:22,624 | INFO | migrator | content.person: пакет 1000–1500 -> вставлено 500
+2026-12-20 01:05:22,643 | INFO | migrator | content.person: пакет 1500–2000 -> вставлено 500
+2026-12-20 01:05:22,665 | INFO | migrator | content.person: пакет 2000–2500 -> вставлено 500
+2026-12-20 01:05:22,691 | INFO | migrator | content.person: пакет 2500–3000 -> вставлено 500
+2026-12-20 01:05:22,714 | INFO | migrator | content.person: пакет 3000–3500 -> вставлено 500
+2026-12-20 01:05:22,734 | INFO | migrator | content.person: пакет 3500–4000 -> вставлено 500
+2026-12-20 01:05:22,744 | INFO | migrator | content.person: пакет 4000–4166 -> вставлено 166
+2026-12-20 01:05:22,744 | INFO | migrator | content.person: итого = 4166
+2026-12-20 01:05:22,759 | INFO | migrator | content.person: закоммичено
+2026-12-20 01:05:22,912 | INFO | migrator | content.film_work: пакет 0–500 -> вставлено 500
+2026-12-20 01:05:22,984 | INFO | migrator | content.film_work: пакет 500–999 -> вставлено 499
+2026-12-20 01:05:22,984 | INFO | migrator | content.film_work: итого = 999
+2026-12-20 01:05:22,995 | INFO | migrator | content.film_work: закоммичено
+2026-12-20 01:05:23,028 | INFO | migrator | content.genre_film_work: пакет 0–500 -> вставлено 500
+2026-12-20 01:05:23,060 | INFO | migrator | content.genre_film_work: пакет 500–1000 -> вставлено 500
+2026-12-20 01:05:23,090 | INFO | migrator | content.genre_film_work: пакет 1000–1500 -> вставлено 500
+2026-12-20 01:05:23,112 | INFO | migrator | content.genre_film_work: пакет 1500–2000 -> вставлено 500
+2026-12-20 01:05:23,127 | INFO | migrator | content.genre_film_work: пакет 2000–2231 -> вставлено 231
+2026-12-20 01:05:23,127 | INFO | migrator | content.genre_film_work: итого = 2231
+2026-12-20 01:05:23,139 | INFO | migrator | content.genre_film_work: закоммичено
+2026-12-20 01:05:23,184 | INFO | migrator | content.person_film_work: пакет 0–500 -> вставлено 496
+2026-12-20 01:05:23,219 | INFO | migrator | content.person_film_work: пакет 500–1000 -> вставлено 489
+2026-12-20 01:05:23,250 | INFO | migrator | content.person_film_work: пакет 1000–1500 -> вставлено 488
+2026-12-20 01:05:23,357 | INFO | migrator | content.person_film_work: пакет 1500–2000 -> вставлено 484
+2026-12-20 01:05:23,417 | INFO | migrator | content.person_film_work: пакет 2000–2500 -> вставлено 476
+2026-12-20 01:05:23,465 | INFO | migrator | content.person_film_work: пакет 2500–3000 -> вставлено 457
+2026-12-20 01:05:23,498 | INFO | migrator | content.person_film_work: пакет 3000–3500 -> вставлено 447
+2026-12-20 01:05:23,562 | INFO | migrator | content.person_film_work: пакет 3500–4000 -> вставлено 429
+2026-12-20 01:05:23,598 | INFO | migrator | content.person_film_work: пакет 4000–4500 -> вставлено 446
+2026-12-20 01:05:23,632 | INFO | migrator | content.person_film_work: пакет 4500–5000 -> вставлено 439
+2026-12-20 01:05:23,668 | INFO | migrator | content.person_film_work: пакет 5000–5500 -> вставлено 426
+2026-12-20 01:05:23,697 | INFO | migrator | content.person_film_work: пакет 5500–5783 -> вставлено 249
+2026-12-20 01:05:23,697 | INFO | migrator | content.person_film_work: итого = 5326
+2026-12-20 01:05:23,709 | INFO | migrator | content.person_film_work: закоммичено
+2026-12-20 01:05:23,710 | INFO | migrator | Все данные закоммичены в PostgreSQL.
+2026-12-20 01:05:23,718 | INFO | migrator | Миграция завершена успешно.
+2026-12-20 01:09:37,412 | INFO | migrator | Прочитано SQLite: genre=26 person=4166 film_work=999 genre_film_work=2231 person_film_work=5783
+2026-12-20 01:09:37,422 | INFO | migrator | content.genre: пакет 0–26 -> вставлено 0
+2026-12-20 01:09:37,422 | INFO | migrator | content.genre: итого = 0
+2026-12-20 01:09:37,424 | INFO | migrator | content.genre: закоммичено
+2026-12-20 01:09:37,446 | INFO | migrator | content.person: пакет 0–500 -> вставлено 0
+2026-12-20 01:09:37,461 | INFO | migrator | content.person: пакет 500–1000 -> вставлено 0
+2026-12-20 01:09:37,475 | INFO | migrator | content.person: пакет 1000–1500 -> вставлено 0
+2026-12-20 01:09:37,490 | INFO | migrator | content.person: пакет 1500–2000 -> вставлено 0
+2026-12-20 01:09:37,505 | INFO | migrator | content.person: пакет 2000–2500 -> вставлено 0
+2026-12-20 01:09:37,523 | INFO | migrator | content.person: пакет 2500–3000 -> вставлено 0
+2026-12-20 01:09:37,537 | INFO | migrator | content.person: пакет 3000–3500 -> вставлено 0
+2026-12-20 01:09:37,550 | INFO | migrator | content.person: пакет 3500–4000 -> вставлено 0
+2026-12-20 01:09:37,557 | INFO | migrator | content.person: пакет 4000–4166 -> вставлено 0
+2026-12-20 01:09:37,558 | INFO | migrator | content.person: итого = 0
+2026-12-20 01:09:37,561 | INFO | migrator | content.person: закоммичено
+2026-12-20 01:09:37,604 | INFO | migrator | content.film_work: пакет 0–500 -> вставлено 0
+2026-12-20 01:09:37,643 | INFO | migrator | content.film_work: пакет 500–999 -> вставлено 0
+2026-12-20 01:09:37,644 | INFO | migrator | content.film_work: итого = 0
+2026-12-20 01:09:37,649 | INFO | migrator | content.film_work: закоммичено
+2026-12-20 01:09:37,669 | INFO | migrator | content.genre_film_work: пакет 0–500 -> вставлено 0
+2026-12-20 01:09:37,684 | INFO | migrator | content.genre_film_work: пакет 500–1000 -> вставлено 0
+2026-12-20 01:09:37,700 | INFO | migrator | content.genre_film_work: пакет 1000–1500 -> вставлено 0
+2026-12-20 01:09:37,814 | INFO | migrator | content.genre_film_work: пакет 1500–2000 -> вставлено 0
+2026-12-20 01:09:37,823 | INFO | migrator | content.genre_film_work: пакет 2000–2231 -> вставлено 0
+2026-12-20 01:09:37,824 | INFO | migrator | content.genre_film_work: итого = 0
+2026-12-20 01:09:37,826 | INFO | migrator | content.genre_film_work: закоммичено
+2026-12-20 01:09:37,855 | INFO | migrator | content.person_film_work: пакет 0–500 -> вставлено 4
+2026-12-20 01:09:37,876 | INFO | migrator | content.person_film_work: пакет 500–1000 -> вставлено 11
+2026-12-20 01:09:37,896 | INFO | migrator | content.person_film_work: пакет 1000–1500 -> вставлено 12
+2026-12-20 01:09:37,914 | INFO | migrator | content.person_film_work: пакет 1500–2000 -> вставлено 16
+2026-12-20 01:09:37,934 | INFO | migrator | content.person_film_work: пакет 2000–2500 -> вставлено 24
+2026-12-20 01:09:37,955 | INFO | migrator | content.person_film_work: пакет 2500–3000 -> вставлено 43
+2026-12-20 01:09:37,972 | INFO | migrator | content.person_film_work: пакет 3000–3500 -> вставлено 53
+2026-12-20 01:09:38,013 | INFO | migrator | content.person_film_work: пакет 3500–4000 -> вставлено 71
+2026-12-20 01:09:38,032 | INFO | migrator | content.person_film_work: пакет 4000–4500 -> вставлено 54
+2026-12-20 01:09:38,048 | INFO | migrator | content.person_film_work: пакет 4500–5000 -> вставлено 61
+2026-12-20 01:09:38,071 | INFO | migrator | content.person_film_work: пакет 5000–5500 -> вставлено 74
+2026-12-20 01:09:38,086 | INFO | migrator | content.person_film_work: пакет 5500–5783 -> вставлено 34
+2026-12-20 01:09:38,086 | INFO | migrator | content.person_film_work: итого = 457
+2026-12-20 01:09:38,092 | INFO | migrator | content.person_film_work: закоммичено
+2026-12-20 01:09:38,093 | INFO | migrator | Все данные закоммичены в PostgreSQL.
+2026-12-20 01:09:38,099 | INFO | migrator | Миграция завершена успешно.
