@@ -40,7 +40,7 @@ class Filmwork(UUIDMixin, TimeStampedMixin):
 
     title = models.CharField(_('title'), max_length=255)
     description = models.TextField(_('description'), blank=True)
-    creation_date = models.DateField(_('creation_date'), auto_now_add=True)
+    creation_date = models.DateField(_('creation_date'), null=True, auto_now_add=True)
     rating = models.FloatField(
         _('rating'),
         blank=True,
@@ -48,7 +48,7 @@ class Filmwork(UUIDMixin, TimeStampedMixin):
         default=0,
         validators=[
             MinValueValidator(0),
-            MaxValueValidator(100),
+            MaxValueValidator(10),
         ]
     )
     type = models.CharField(
@@ -66,7 +66,7 @@ class Filmwork(UUIDMixin, TimeStampedMixin):
     )
 
     class Meta:
-        db_table = "content\".\"film_work"
+        db_table = "content\".\"filmwork"
         verbose_name = _('filmwork')
         verbose_name_plural = _('filmworks')
 
@@ -83,6 +83,12 @@ class GenreFilmWork(UUIDMixin):
         db_table = "content\".\"genre_film_work"
         verbose_name = _('genre_film_work')
         verbose_name_plural = _('genre_film_works')
+        constraints = [
+            models.UniqueConstraint(
+                fields=['film_work', 'genre'],
+                name='unique_genre_film_work'
+            ),
+        ]
 
 
 class Person(UUIDMixin, TimeStampedMixin):
@@ -106,10 +112,20 @@ class PersonFilmWork(UUIDMixin):
 
     film_work = models.ForeignKey('Filmwork', on_delete=models.CASCADE)
     person = models.ForeignKey('Person', on_delete=models.CASCADE)
-    role = models.TextField(_('role'))
+    role = models.CharField(
+        _('role'),
+        max_length=50,
+        choices=RoleChoices.choices,
+    )
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "content\".\"person_film_work"
         verbose_name = _('person_film_work')
         verbose_name_plural = _('person_film_works')
+        constraints = [
+            models.UniqueConstraint(
+                fields=['film_work', 'person', 'role'],
+                name='unique_person_film_work'
+            ),
+        ]
